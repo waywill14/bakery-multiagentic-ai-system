@@ -1,177 +1,165 @@
-# Bakery Intelligence System : Une orchestration multi-agents pour la pâtisserie moderne.
+# Bakery Intelligence System: A Multi-Agent Framework for Modern Pastry
 
-Le domaine de la pâtisserie est parfait pour illustrer la collaboration multi-agents, car il mélange créativité, gestion des stocks et rigueur technique. Le système sera développé en s'inspirant de ce domaine et en se focalisant sur le travail bien accompli par nos quelques agents IA.
+The field of pastry is perfect for illustrating multi-agent collaboration because it mixes creativity, stock management, and technical rigor. This system is developed with inspiration from this domain, focusing on the well-executed work of our specialized AI agents.
 
-Ce projet déploie un écosystème d'IA collaboratif où chaque agent joue un rôle clé : un Chef (RAG) conçoit des recettes sur mesure, un Gestionnaire (Tavily) analyse les coûts et le marché en temps réel, et un expert Qualité assure la sécurité alimentaire. Propulsé par LangGraph pour la gestion d'état et ChromaDB pour la mémoire documentaire, le système transforme une simple idée en un rapport commercial complet et prêt à l'emploi. Une démonstration concrète de la puissance des agents autonomes au service de l'artisanat.
+This project deploys a collaborative AI ecosystem where each agent plays a key role: a **Chef (RAG)** designs custom recipes, a **Manager (Tavily)** analyzes real-time costs and market prices, and a **Quality Expert** ensures food safety. Powered by **LangGraph** for state management and **ChromaDB** for document memory, the system transforms a simple idea into a complete, ready-to-use business report. A concrete demonstration of the power of autonomous agents serving craftsmanship.
 
-# Public cible
+## Target Audience
 
-J'ai eu l'opportunité de réaliser ce projet afin de valider mon premier module dans mon parcours d'apprentissage avec Ready Tensor AI : https://www.readytensor.ai/
+I had the opportunity to realize this project to validate my first module in my learning journey with Ready Tensor AI: https://www.readytensor.ai/
 
-Ce projet s'adresse aux autres étudiants qui s'efforcent de devenir les meilleurs dans ce domaine. Il est également destiné aux recruteurs, car je suis actuellement à la recherche d'un stage pour l'obtention de mon diplôme.
+This project is aimed at other students striving to become the best in this field. It is also intended for recruiters, as I am currently looking for an internship to complete my degree.
 
-# Qu'allons-nous développer ?
+## What are we developing?
 
-En réalisant ce projet, nous allons concevoir un assistant IA spécialisé pour la gestion d'une boulangerie-pâtisserie capable de :
+By realizing this project, we are designing an AI assistant specialized for bakery management capable of:
 
-- 📄 Charger les documents métiers (Fiches recettes, protocoles d’hygiène HACCP, catalogues fournisseurs, inventaires).
+- 📄 **Loading business documents** (Recipe sheets, HACCP hygiene protocols, supplier catalogs, inventories).
+- 🔍 **Exploring the knowledge base** to instantly retrieve specific information (e.g., cooking times, allergens, specific dosages).
+- 💬 **Answering questions** relying exclusively on the company's internal data.
+- 🧠 **Synthesizing multiple sources** to provide complete answers (e.g., adjusting a recipe based on available stock or material costs).
 
-- 🔍 Explorer la base de connaissances pour retrouver instantanément une information précise (ex: temps de cuisson, allergènes, dosage spécifique).
+## Tools & Frameworks
 
-- 💬 Répondre aux questions en s'appuyant exclusivement sur les données internes de l'entreprise.
+### 🛠️ Orchestration Core
+- **LangChain**: The main framework connecting Large Language Models (LLM) to external data and tools. It manages the chain logic between components.
+- **LangGraph**: An extension of LangChain used to create cyclic agent flows and manage "State". This allows agents to pass structured information to each other.
 
-- 🧠 Synthétiser plusieurs sources pour fournir des réponses complètes (ex: ajuster une recette en fonction du stock disponible ou des coûts matières).
+### 🧠 Intelligence & Models
+- **Groq**: The inference engine (LLM) powering the agents. Groq provides extremely fast responses, which is crucial for a multi-agent system where multiple calls are chained.
+- **ChromaDB**: Our vector database. It stores technical bakery documents and enables the Chef agent to perform RAG (Retrieval-Augmented Generation) to find reliable information instead of hallucinating.
 
+### 🌐 Tools & Monitoring
+- **Tavily Search**: A search engine optimized for AI. Unlike Google, it returns structured data that the Manager agent can directly analyze to find real market prices.
+- **LangSmith**: The monitoring platform. It traces every message passed between agents, debugs errors, and visualizes exactly how long each task took.
 
-# Outils & Frameworks
+## How it works
 
-🛠️ Cœur de l'Orchestration
+The project follows a rigorous workflow, from knowledge indexing to multi-agent execution:
 
-- LangChain : Le framework principal qui permet de lier les modèles de langage (LLM) à des données externes et des outils. C'est lui qui gère la logique de "chaîne" entre les composants.
+1. **Document Preparation** – Storing your pastry manuals and technical sheets in the `data` directory.
+2. **Vector Indexing (RAG)** – Splitting texts into chunks and transforming them into vectors stored in ChromaDB for fast semantic search.
+3. **StateGraph Initialization** – Configuring LangGraph to define the shared state (`BakeryState`) and the sequence of agents.
+4. **Chef Orchestration** – The Chef agent queries the vector database to extract business context and generate a technically accurate recipe.
+5. **Market Research (Tooling)** – The Manager agent uses Tavily to browse the web, retrieve real ingredient prices, and calculate economic viability.
+6. **Safety Audit (Reasoning)** – The Quality agent analyzes the combined output of the Chef and Manager to validate allergens and compliance.
+7. **Final Synthesis & Monitoring** – Consolidating all analyses into a single report, with full tracking of every step via LangSmith to guarantee process transparency.
 
-- LangGraph : Une extension de LangChain utilisée pour créer des flux d'agents cycliques et gérer un "État" (State). C'est grâce à lui que les agents peuvent se transmettre des informations de manière structurée.
-
-🧠 Intelligence & Modèles
-
-- Groq : Le moteur d'inférence (LLM) qui alimente tes agents. Groq permet d'obtenir des réponses extrêmement rapides, ce qui est crucial pour un système multi-agents où plusieurs appels sont faits à la suite.
-
-- ChromaDB : Notre base de données vectorielle. Elle stocke les documents techniques sur la boulangerie et permet à l'agent Chef de faire du RAG (Retrieval-Augmented Generation) pour trouver des informations fiables au lieu d'halluciner.
-
-🌐 Outils & Monitoring
-
-- Tavily Search : Un moteur de recherche optimisé pour les IA. Contrairement à Google, il renvoie des données structurées que l'agent Gestionnaire peut analyser directement pour trouver les prix réels du marché.
-
-- LangSmith : La plateforme de monitoring. Elle permet de tracer chaque message passé entre les agents, de déboguer les erreurs et de voir exactement combien de temps chaque tâche a pris.
-
-
-# Comment ça marche ?
-
-Le projet suit un flux de travail rigoureux, de l'indexation des connaissances à l'exécution multi-agents :
-
-1. Préparation des documents – Stockage de vos manuels de pâtisserie et fiches techniques dans le répertoire   data.
-
-2. Indexation Vectorielle (RAG) – Découpage des textes en segments (chunks) et transformation en vecteurs stockés dans ChromaDB pour une recherche sémantique rapide.
-
-3. Initialisation du StateGraph – Configuration de LangGraph pour définir l'état partagé (BakeryState) et l'ordre de passage entre les agents.
-
-4. Orchestration du Chef – L'agent Chef interroge la base vectorielle pour extraire le contexte métier et générer une recette techniquement exacte.
-
-5. Recherche de Marché (Action Tooling) – L'agent Gestionnaire utilise Tavily pour naviguer sur le web, récupérer les prix réels des ingrédients et calculer la viabilité économique.
-
-6. Audit de Sécurité (Raisonnement) – L'agent Qualité analyse la sortie combinée du Chef et du Gestionnaire pour valider les allergènes et la conformité.
-
-7. Synthèse Finale & Monitoring – Consolidation de toutes les analyses dans un rapport unique, avec un suivi complet de chaque étape via LangSmith pour garantir la transparence du processus.
-
-
-## Structure du repo
+## Repository Structure
 
 ```
-
 bakery-multiagentic-ai-system
 ├── src/
 │   ├── app.py                          # Main RAG application
+│   ├── streamlit_app.py                # Streamlit Frontend
 │   ├── vectordb.py                     # Vector database wrapper
-|    └── state.py
-│   ├── agents/                               # List of agents
+│   ├── state.py
+│   ├── agents/                         # List of agents
 │       ├── chef.py
 │       ├── inventorymanager.py
 │       └── quality.py
 ├── data/                               # Sample publications
 │   ├── recette_brownies_chocolat.txt
 │   ├── recette_flan_patissier.txt
-│   └── recette_gateau_vanille.txt
+│   ├── recette_gateau_vanille.txt
 ├── .gitignore
 ├── LICENSE
-├── README.md             # This guide
-└── requirements.txt      # All dependencies included
-
+├── README.md                           # This guide
+└── requirements.txt                    # All dependencies included
 ```
 
 ## Installation & Setup
 
-1. **Clone le repository:**
+1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/ibrahimasorydiallo1/bakery-multiagentic-ai-system.git
+   git clone https://github.com/waywill14/bakery-multiagentic-ai-system.git
    cd bakery-multiagentic-ai-system
    ```
 
-2. **Installe les dépendances:**
+2. **Install dependencies:**
 
    ```bash
    pip install -r requirements.txt
-
-   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+   
+   # Optional: For GPU support if needed
+   # pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
    ```
 
-3. **Prépare ta Groq API key:**
+3. **Prepare your Groq API key:**
 
-   Crée un fichier `.env` à la racine du projet et stocke  API key dans .env:
+   Create a `.env` file at the root of the project and store your API key in it:
 
    ```
    GROQ_API_KEY=the-api-key-here
    ```
 
-   Lien pour générer une API key [Groq](https://console.groq.com/).
+   [Generate a Groq API key here](https://console.groq.com/).
 
-4. **Prépare ta clé Tavily**
+4. **Prepare your Tavily API key:**
 
-    Dans le fichier `.env` à la racine du projet, stocke
+   In the `.env` file, add:
 
-    ```
-    TAVILY_API_KEY=votre_cle_api_tavily
-    ```
+   ```
+   TAVILY_API_KEY=your_tavily_api_key
+   ```
 
-    Lien pour générer une API key [Tavily](https://tavily.com/).
+   [Generate a Tavily API key here](https://tavily.com/).
 
+5. **Prepare your LangSmith key:**
 
-5. **Prépare ta clé LangSmith**
+   In the `.env` file, add:
 
-    Dans le fichier `.env` à la racine du projet, stocke
+   ```
+   LANGCHAIN_TRACING_V2=true
+   LANGCHAIN_ENDPOINT="https://api.smith.langchain.com"
+   LANGCHAIN_API_KEY=your_langsmith_api_key
+   LANGCHAIN_PROJECT="Bakery-Agentic-RAG"
+   ```
 
-    ```
-    LANGCHAIN_TRACING_V2=true
-    LANGCHAIN_ENDPOINT="https://api.smith.langchain.com"
-    LANGCHAIN_API_KEY=votre_cle_api_langsmith
-    LANGCHAIN_PROJECT="Bakery-Agentic-RAG"
-    ```
-    Lien pour générer une API key [LangSmith](https://smith.langchain.com/).
+   [Generate a LangSmith API key here](https://smith.langchain.com/).
+
 ---
 
+## Running the Application
 
-# Resultats
+You can run the application in two ways:
 
+1. **Backend only (CLI):**
+   ```bash
+   python src/app.py
+   ```
 
-# Conclusion et perspectives
+2. **Streamlit Interface (GUI):**
+   ```bash
+   streamlit run streamlit_app.py
+   ```
 
-Ce projet démontre comment l'intelligence artificielle peut sortir du cadre purement conversationnel pour devenir un véritable outil opérationnel. En orchestrant des agents spécialisés capables de manipuler des données métier (RAG) et d'interagir avec le monde réel (Tavily), nous passons d'une IA qui "discute" à une IA qui "exécute".
+## Conclusion and Perspectives
 
-Le Bakery Intelligence System n'est qu'une première étape vers l'automatisation intelligente de l'artisanat. Plusieurs pistes d'évolution sont envisageables :
+This project demonstrates how artificial intelligence can move beyond purely conversational frameworks to become a true operational tool. By orchestrating specialized agents capable of handling business data (RAG) and interacting with the real world (Tavily), we transition from an AI that "chats" to an AI that "executes".
 
-- Expansion du Marketing : Ajout d'un agent capable de générer des visuels produits (via DALL-E) et des publications pour les réseaux sociaux.
+The Bakery Intelligence System is just a first step towards the intelligent automation of craftsmanship. Several avenues for evolution are possible:
 
-- Gestion des Stocks : Connexion à des API de fournisseurs pour passer commande automatiquement dès qu'une recette est validée.
+- **Marketing Expansion**: Adding an agent capable of generating product visuals (via DALL-E) and social media posts.
+- **Inventory Management**: Connecting to supplier APIs to automatically place orders as soon as a recipe is validated.
+- **Energy Optimization**: Analyzing cooking times to reduce carbon footprint and electricity costs.
 
-- Optimisation Énergétique : Analyse des temps de cuisson pour réduire l'empreinte carbone et les coûts d'électricité.
+By combining LangGraph and the power of LLMs, this project paves the way for a new generation of assistants capable of understanding the complexity of a trade while ensuring technical and financial precision.
 
-En combinant LangGraph et la puissance des LLMs, ce projet ouvre la voie à une nouvelle génération d'assistants capables de comprendre la complexité d'un métier tout en garantissant une précision technique et financière.
+## License and usage rights
 
+This project is published under the MIT License, offering maximum flexibility for use, modification, and distribution.
 
-# Licence et Droits d'Utilisation
+- **Permissions**: The MIT license grants users the right to commercial use without restrictions or royalties, modification and creation of derivative works, distribution of original or modified versions, private use for internal purposes, and patent use for implementations. Organizations of any size can adopt this project, integrate it into commercial products, modify it to meet specific needs, and deploy it in any business context without legal constraints or licensing fees.
 
-Ce projet est publié sous la Licence MIT, offrant une flexibilité maximale pour l'utilisation, la modification et la distribution.
+- **Limitations**: The software is provided "as is", without warranty of any kind. No liability is accepted for damages or losses arising from its use. No trademark rights are granted beyond those explicitly stated. These standard limitations protect the project while maintaining broad usability.
 
-- Autorisations : La licence MIT accorde aux utilisateurs le droit d'utilisation commerciale sans restrictions ni redevances, la modification et la création d'œuvres dérivées, la distribution de versions originales ou modifiées, l'utilisation privée à des fins internes et l'utilisation de brevets pour les implémentations. Les organisations de toute taille peuvent adopter ce projet, l'intégrer dans des produits commerciaux, le modifier pour répondre à des besoins spécifiques et le déployer dans n'importe quel contexte commercial sans contraintes légales ni frais de licence.
+- **Conditions**: Users must include the original copyright notice in distributions as well as the license text with copies of the software. These minimal requirements ensure proper attribution while allowing maximum flexibility for deployment and modification.
 
-- Limitations : Le logiciel est fourni « en l'état », sans aucune garantie d'aucune sorte. Aucune responsabilité n'est acceptée pour les dommages ou pertes découlant de son utilisation. Aucun droit de marque n'est accordé au-delà de ceux explicitement énoncés. Ces limitations standard protègent le projet tout en maintenant une large utilisabilité.
+The full text of the license can be found in the LICENSE file at the root of the repository. This permissive approach maximizes the potential impact of the project on the accessibility of Business Intelligence for diverse organizational contexts, from startups to large enterprises.
 
-- Conditions : Les utilisateurs doivent inclure l'avis de droit d'auteur (copyright) original dans les distributions ainsi que le texte de la licence avec les copies du logiciel. Ces exigences minimales garantissent une attribution appropriée tout en permettant une flexibilité maximale de déploiement et de modification.
+## Author
 
-Le texte complet de la licence se trouve dans le fichier LICENSE à la racine du dépôt. Cette approche permissive maximise l'impact potentiel du projet sur l'accessibilité de l'intelligence d'affaires (Business Intelligence) pour divers contextes organisationnels, des startups aux grandes entreprises.
-
-
-# Auteur
-
-Ibrahima Sory DIALLO
-Etudiant en Bachelor IA / DATA
-Disponible sur linkedin https://www.linkedin.com/in/ibrahima-sory-diallo-isd/
+Original concept by Ibrahima Sory DIALLO.
+Forked and maintained by Waywill14.
