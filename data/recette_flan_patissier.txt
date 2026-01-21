@@ -1,18 +1,18 @@
-NOM : Flan Pâtissier Traditionnel à la Vanille
-DESCRIPTION : Une crème onctueuse à la vanille sur une base de pâte brisée croustillante.
+NAME: Traditional Vanilla Custard Tart (Flan Pâtissier)
+DESCRIPTION: A creamy vanilla custard on a crispy pastry base.
 
-INGRÉDIENTS :
-- 1 litre de lait entier
-- 4 œufs entiers
-- 150g de sucre semoule
-- 90g de fécule de maïs (maïzena)
-- 1 gousse de vanille de Madagascar
-- 1 pâte brisée
+INGREDIENTS:
+- 1 liter whole milk
+- 4 whole eggs
+- 150g caster sugar
+- 90g cornstarch (corn flour)
+- 1 Madagascar vanilla bean
+- 1 shortcrust pastry
 
-TEMPS DE CUISSON : 40 à 45 minutes à 180°C.
-CONSEIL : Laisser refroidir minimum 4 heures au réfrigérateur avant de démouler pour une tenue parfaite.
+COOKING TIME: 40 to 45 minutes at 180°C.
+TIP: Let cool for at least 4 hours in the refrigerator before unmolding for perfect firmness.
 
-ALLERGÈNES : 
-- Gluten (pâte brisée)
-- Œufs
-- Produits laitiers (lait)
+ALLERGENS:
+- Gluten (shortcrust pastry)
+- Eggs
+- Dairy products (milk)

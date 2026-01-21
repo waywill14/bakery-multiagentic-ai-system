@@ -1,18 +1,18 @@
-NOM : Gâteau Moelleux à la Vanille (Type Victoria Sponge)
-DESCRIPTION : Un gâteau aérien et léger, idéal pour les goûters ou comme base de cake design.
+NAME: Moist Vanilla Cake (Victoria Sponge Type)
+DESCRIPTION: An airy and light cake, ideal for snacks or as a base for cake design.
 
-INGRÉDIENTS :
-- 200g de farine de blé
-- 200g de beurre pommade
-- 200g de sucre
-- 4 œufs
-- 1 sachet de levure chimique
-- 2 cuillères à café d'extrait de vanille liquide
+INGREDIENTS:
+- 200g wheat flour
+- 200g softened butter
+- 200g sugar
+- 4 eggs
+- 1 sachet baking powder
+- 2 teaspoons liquid vanilla extract
 
-TEMPS DE CUISSON : 30 minutes à 170°C.
-CONSEIL : Vérifier la cuisson avec la pointe d'un couteau, elle doit ressortir sèche.
+COOKING TIME: 30 minutes at 170°C.
+TIP: Check doneness with the tip of a knife; it should come out dry.
 
-ALLERGÈNES : 
-- Gluten (farine, levure)
-- Œufs
-- Produits laitiers (beurre)
+ALLERGENS:
+- Gluten (flour, baking powder)
+- Eggs
+- Dairy products (butter)

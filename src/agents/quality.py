@@ -6,28 +6,28 @@ class QualityAgent:
         self.llm = llm
 
     def run(self, state):
-        proposal = state.get('recipe_proposal', "Aucune recette fournie.")
+        proposal = state.get('recipe_proposal', "No recipe provided.")
         
         if not proposal or proposal == "I'm sorry, that information is not in this document.":
-            return {"safety_report": "Analyse impossible : aucune recette valide à examiner."}
+            return {"safety_report": "Analysis impossible: no valid recipe to examine."}
 
         prompt = f"""
-        Tu es un expert en sécurité alimentaire. 
-        Analyse la proposition du Chef ci-dessous et identifie TOUS les allergènes potentiels.
+        You are a food safety expert. 
+        Analyze the Chef's proposal below and identify ALL potential allergens.
         
-        PROPOSITION DU CHEF :
+        CHEF'S PROPOSAL:
         {proposal}
         
-        CONSIGNE : Liste les allergènes en **GRAS ET MAJUSCULES**. 
-        Si aucun allergène n'est présent, dis 'RAS'.
+        INSTRUCTION: List allergens in **BOLD AND UPPERCASE**. 
+        If no allergens are present, say 'RAS'.
         """
         
         try:
-            # Utilisation d'une liste de messages pour plus de compatibilité
+            # Using a list of messages for better compatibility
             response = self.llm.invoke([HumanMessage(content=prompt)])
             
-            # On s'assure de retourner le contenu texte
+            # Ensure we return the text content
             return {"safety_report": response.content}
         except Exception as e:
-            print(f"Erreur dans QualityAgent : {e}")
-            return {"safety_report": f"Erreur lors de l'analyse : {str(e)}"}
+            print(f"Error in QualityAgent: {e}")
+            return {"safety_report": f"Error during analysis: {str(e)}"}

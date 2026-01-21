@@ -1,19 +1,19 @@
-NOM : Brownies Fondants au Chocolat Noir
-DESCRIPTION : Un classique américain riche en chocolat avec une texture dense et fondante.
+NAME: Dark Chocolate Melting Brownies
+DESCRIPTION: An American classic rich in chocolate with a dense, melting texture.
 
-INGRÉDIENTS :
-- 200g de chocolat noir (60% minimum)
-- 150g de beurre doux
-- 3 œufs
-- 150g de sucre roux
-- 60g de farine de blé
-- 50g de noix de pérenne (optionnel)
+INGREDIENTS:
+- 200g dark chocolate (60% minimum)
+- 150g unsalted butter
+- 3 eggs
+- 150g brown sugar
+- 60g wheat flour
+- 50g pecans (optional)
 
-TEMPS DE CUISSON : 25 minutes à 180°C.
-CONSEIL : Le centre doit rester légèrement humide à la sortie du four.
+COOKING TIME: 25 minutes at 180°C.
+TIP: The center should remain slightly moist when taken out of the oven.
 
-ALLERGÈNES : 
-- Gluten (farine)
-- Œufs
-- Produits laitiers (beurre)
-- Fruits à coque (noix de pécan)
+ALLERGENS:
+- Gluten (flour)
+- Eggs
+- Dairy products (butter)
+- Tree nuts (pecans)

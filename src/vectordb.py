@@ -116,12 +116,12 @@ class VectorDB:
             title = doc.metadata.get("source", "")
 
             chunked_document = self.chunk_text(content)
-            # On s'assure que les métadonnées sont une liste de dictionnaires simples
-            # On nettoie au passage pour éviter les objets bizarres
+            # Ensure metadata is a list of simple dictionaries
+            # Clean up to avoid weird objects
             clean_metadatas = []
             for chunk in chunked_document:
                 clean_metadatas.append({
-                    "source": title if title else "Inconnu",
+                    "source": title if title else "Unknown",
                     "chunk_index": str(chunk.get("chunk_index", "0")),
                     "title": str(chunk.get("title", ""))
                 })
